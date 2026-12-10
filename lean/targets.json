@@ -24,6 +24,30 @@
           "value": "此问题检验几何最大相关系数达到 1 时，双方是否仍可能无法通过局部操作从单份量子态提取一个非平凡的共享比特。"
         }
       },
+      "review": {
+        "boundary_cases": "Positive semidefiniteness permits singular marginals, and the AM sum and GM square-root sandwich remain defined at zero eigenvalues. Dimension zero is excluded by trace one. The empty feasible set has real supremum zero in the frozen convention.",
+        "correspondence": {
+          "conclusion": "The proposition asks for one state whose arithmetic coefficient is strictly below one and whose geometric coefficient equals one.",
+          "correspondence": "The partial traces are the two indexed sums, the Hilbert–Schmidt norms are the two trace constraints, and the tensor-product objective is the modulus of a matrix trace. The frozen target keeps the original existential direction.",
+          "definitions": "Definition 5 and Eqs. (10), (14), and (15) give the AM and GM operator and norm formulas. Definition 24 gives the Hermitian objective and Proposition 17 gives the equivalent centering constraints.",
+          "hypotheses": "Arbitrary finite local dimensions and a positive semidefinite trace-one joint matrix represent the source state. Both local matrices are its partial traces, with singular marginals allowed.",
+          "reviewer": "site-review-N0H9Ti4ziwsuUedvhvwr4zL96X9WHMG17KW4paoDkNc",
+          "scope": "The frozen proposition covers the first bullet of Section VII. The second bullet addresses tensor powers and Section IV-C discusses general arithmetic tensorization and operational asymptotic common data.",
+          "source_statement": "Section VII on page 66 asks in its first bullet for existence of a state with strict arithmetic inequality and exact geometric equality. Definition 24 on page 19 specifies the two Hermitian coefficients."
+        },
+        "dependencies": "The interpretation uses Definition 24, Eqs. (10), (14), and (15), and Proposition 17. Target imports Mathlib for matrix operations, order, functional calculus, and real supremum. The proof wrapper separately imports the fixed TrureTuring endpoint theorem.",
+        "domains": "Local systems are finite-dimensional complex Hilbert spaces, represented by Fin-indexed complex matrices. The coefficients use Hermitian local matrices and a real feasible-value set.",
+        "evidence": {
+          "audit_sha256": "1643d08693a3b592f97512333d13b78ada0e76f92654c93c378e1e4c15480b46",
+          "owner_pull_request": 1,
+          "proposal_sha256": "66ac2f9fb2c9eeae3c808a984e4d8c16ceac2baa2d48a71980e97545224bd710"
+        },
+        "nonvacuity": "The equal mixture of the 00 and 11 basis states is a valid bipartite state. The diagonal sign matrices are centered and give a feasible value of one for both means, so unit geometric correlation can occur.",
+        "preparer": "site-publication-c21c493d18a8b0fdba08bd03e6eea3a9362eb4af",
+        "reviewer": "site-review-N0H9Ti4ziwsuUedvhvwr4zL96X9WHMG17KW4paoDkNc",
+        "source_sha256": "db71d0d69ec1993b389dcf56c762db8dffcfdf4b7fd20fa40eff5de47869d53a",
+        "target_digest": "acddffdd7c26650361eda5049999e081903415935601ddb20d20b884c104a64c"
+      },
       "source": {
         "authors": [
           "Ian George",
@@ -35,7 +59,7 @@
         "revision": "c21c493d18a8b0fdba08bd03e6eea3a9362eb4af",
         "sha256": "db71d0d69ec1993b389dcf56c762db8dffcfdf4b7fd20fa40eff5de47869d53a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "acddffdd7c26650361eda5049999e081903415935601ddb20d20b884c104a64c"
     }
   }

@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A zero local dimension gives an empty product basis and a matrix with trace zero, so trace one excludes that case.",
+      "clause": "finite-bipartite-existence",
+      "conclusion": "The same existentially bound state must witness both endpoint conditions, with the parameters appearing in those conditions through its marginal states.",
+      "definitions": "A finite-dimensional complex Hilbert space admits an orthonormal basis, so Fin dA and Fin dB index the corresponding tensor-product basis.",
+      "dependencies": "The product basis identifies Hilbert-space tensor products with the product matrix indices used by Mathlib.",
+      "hypotheses": "The state ranges over the complex matrices on the product basis. Positivity and trace one select density matrices in the following line.",
+      "nonvacuity": "The trace-one domain is inhabited, for instance by the scalar matrix with entry one on two one-dimensional systems.",
+      "quantifiers": "The source asks whether there exists a bipartite state. Lean existentially binds both local dimensions and then one state on their product.",
+      "scope_and_credit": "The existential scope is the first question of George and Tomamichel in Section VII of the cited version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Positive semidefiniteness allows a kernel. The trace-one condition permits rank one and excludes the zero matrix.",
+      "clause": "density-operator",
+      "conclusion": "The same density matrix is fed into both coefficient functions in the endpoint conjunction.",
+      "definitions": "A density matrix is a positive semidefinite complex operator with trace one. The displayed marginal identities use the usual partial traces.",
+      "dependencies": "Mathlib complex matrix order supplies PosSemidef and Matrix.trace is the sum of diagonal entries.",
+      "hypotheses": "The Lean conjuncts ρ.PosSemidef and ρ.trace = 1 impose the two density-matrix conditions directly.",
+      "nonvacuity": "A rank-one orthogonal projection onto a unit vector on the product space is a trace-one positive semidefinite state.",
+      "quantifiers": "The two density-matrix conditions apply to the one state quantified after the two local dimensions.",
+      "scope_and_credit": "The quantum-state assumption comes from the authors’ preliminary conventions and the term quantum state in their first question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both partial-trace sums are defined for singular marginal states and keep their kernels in the represented basis.",
+      "clause": "partial-traces",
+      "conclusion": "The partial sums implement Tr_B for the A observable X and Tr_A for the B observable Y, preserving the subsystem assignments.",
+      "definitions": "The A entries sum ρ[(i,k),(j,k)] over k in B. The B entries sum ρ[(i,k),(i,l)] over i in A.",
+      "dependencies": "The trace equalities after Definition 24 and Proposition 17 justify using the marginal matrices directly for centering.",
+      "hypotheses": "The same marginals enter the zero-expectation and quadratic normalization conditions of each coefficient.",
+      "nonvacuity": "As a check, the partial trace of a tensor product of two trace-one states returns the factor belonging to the untraced subsystem.",
+      "quantifiers": "For each joint state the partial traces are computed from that state, with the summed index ranging over the subsystem being traced out.",
+      "scope_and_credit": "The marginal definitions implement the authors’ local constraints in Definition 24 for the first question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At x=0 or y=0 the arithmetic perspective takes half the other argument and the geometric perspective is zero, as in Eq. (10).",
+      "clause": "arithmetic-and-geometric-means",
+      "conclusion": "Target lines 24–36 use scalar one-half times the sum of the two matrix products for AM and two CFC.sqrt factors for GM.",
+      "definitions": "The perspectives of the means are (x+y)/2 and sqrt(xy). Their spectral actions in Eq. (14) are the anticommutator average and the square-root sandwich.",
+      "dependencies": "Equations (10) and (14) determine the spectral weights, Eq. (15) determines the trace pairing, and CFC.sqrt supplies the positive square root.",
+      "hypotheses": "The marginal argument is positive semidefinite as a partial trace of a positive semidefinite state. Both maps extend to zero eigenvalues.",
+      "nonvacuity": "For a maximally mixed marginal I/d, either map sends each local operator Z to Z/d, giving the usual scaled Hilbert–Schmidt norm.",
+      "quantifiers": "Each choice of AM or GM uses the corresponding map on both local operator spaces, with the relevant marginal as its first argument.",
+      "scope_and_credit": "The two named means are from George and Tomamichel’s preliminaries and are specialized to the two coefficients in their first question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The absolute trace is nonnegative and the objective is defined even for singular joint states and marginals.",
+      "clause": "hermitian-trace-objective",
+      "conclusion": "The Kronecker map multiplies X and Y adjoint entrywise across the two subsystem coordinates, before matrix multiplication with ρ and the trace.",
+      "definitions": "The objective is the absolute value of the complex trace of (X tensor Y adjoint) times the joint state, represented by the complex norm in Lean.",
+      "dependencies": "Definition 24 distinguishes the Hermitian coefficient from the linear-operator relaxation. The types and IsHermitian predicates implement the Hermitian coefficient.",
+      "hypotheses": "The local variables satisfy the two IsHermitian predicates and the four trace constraints in the same feasible-value definition.",
+      "nonvacuity": "Centered diagonal observables on a perfectly correlated classical two-bit state give a feasible trace objective equal to one.",
+      "quantifiers": "For each fixed state and chosen mean, r ranges over values from all pairs of local Hermitian matrices X on A and Y on B.",
+      "scope_and_credit": "The paper owns the objective and observable domains. The Lean Kronecker map and norm are their finite matrix representation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Marginal null directions can give zero squared norm. The unit equalities keep such directions alone from qualifying as observables.",
+      "clause": "centering-and-normalization",
+      "conclusion": "Target lines 18–21 implement both sides of the aligned display, using the same selected J but a different marginal for each subsystem.",
+      "definitions": "Proposition 17 gives the zero expectation trace with the marginal, and Eq. (15) gives the squared norm Tr[X adjoint J(X)] and its B analogue.",
+      "dependencies": "Proposition 17, Eq. (15), and the explanation after Eq. (54) support the trace formulation of the four constraints.",
+      "hypotheses": "The source fixes the two marginal expectations to zero and each local squared norm to one, which Lean imposes by four trace equalities.",
+      "nonvacuity": "On a two-dimensional system with marginal I/2, the diagonal matrix with entries 1 and −1 is centered and has squared norm one for both means.",
+      "quantifiers": "Both centering equalities and both normalization equalities constrain the same pair of Hermitian local observables for a fixed mean.",
+      "scope_and_credit": "Centering and normalization belong to the authors’ Hermitian Definition 24. The source audit checks all four equalities in the frozen target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Real sSup of the empty set is zero here. This covers missing feasible pairs, such as a one-dimensional local subsystem, and supplies no geometric endpoint witness.",
+      "clause": "real-supremum",
+      "conclusion": "Both target functions apply real sSup to correlationValues, exactly the real-valued set described in the README.",
+      "definitions": "The paper writes a maximum. On a nonempty feasible domain it agrees with the real supremum of the same values.",
+      "dependencies": "Finite-dimensional support and continuity justify maximum attainment on nonempty feasible domains. Theorem 35 supplies the geometric bound and Eq. (63) bounds AM by GM.",
+      "hypotheses": "In finite dimension the centered seminorm quotient for each marginal has a compact unit sphere when nonempty. The joint trace descends to those quotients.",
+      "nonvacuity": "A perfectly correlated diagonal two-qubit state gives a feasible value of one by taking the diagonal sign observable on each side.",
+      "quantifiers": "The real supremum is taken separately for each state and each mean over the values of all admissible local observable pairs.",
+      "scope_and_credit": "Definition 24 is the source of the optimum. The frozen README explicitly records the Lean convention for empty feasible sets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A value of one for AM fails the strict comparison, and an attainable geometric value below one fails the geometric equality.",
+      "clause": "strict-arithmetic-unit-geometric",
+      "conclusion": "The Lean proposition retains the exact strict inequality muAM ρ < 1 and equality muGM ρ = 1 in the original existential direction.",
+      "definitions": "The endpoint uses the Hermitian AM and GM coefficient definitions on the same joint state and their own choices of marginal norm.",
+      "dependencies": "The source question and Definition 24 fix the proposition. The separate TrureTuring result states that unit GM implies unit AM for the same state.",
+      "hypotheses": "The hypotheses are the finite bipartite density-matrix conditions. The proposition imposes no further rank or dimension restrictions.",
+      "nonvacuity": "Geometric equality is possible on a perfectly correlated classical bit encoded as a diagonal state, which has unit AM and unit GM.",
+      "quantifiers": "One finite-dimensional bipartite state must have an arithmetic coefficient below one and a geometric coefficient equal to one simultaneously.",
+      "scope_and_credit": "George and Tomamichel pose the existence question. The fixed TrureTuring declaration provides the negative answer used by the separate proof PR.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "66ac2f9fb2c9eeae3c808a984e4d8c16ceac2baa2d48a71980e97545224bd710",
+  "repository": "lean4human/L4H-20261210-023608-F4AA-GeorgeTomamichelMaximalCorrelation",
+  "reviewer_operation": "site-review-N0H9Ti4ziwsuUedvhvwr4zL96X9WHMG17KW4paoDkNc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The eight frozen README excerpts and Target fragments account for the complete first question of Section VII, including the state quantifier, marginal definitions, both operator means, Hermitian objective, four trace constraints, supremum convention and exact endpoint comparisons. Those obligations match the question and cited definitions of the fixed arXiv version. The second bullet and the Section IV-C questions have separate paper coordinates.",
+  "source_digest": "db71d0d69ec1993b389dcf56c762db8dffcfdf4b7fd20fa40eff5de47869d53a",
+  "target_id": "proposition"
+}

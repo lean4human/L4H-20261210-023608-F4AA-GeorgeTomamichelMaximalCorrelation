@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a bipartite quantum state $\\rho_{AB}$ on finite-dimensional complex Hilbert spaces $A$ and $B$ such that",
+      "id": "finite-bipartite-existence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ dA dB : ℕ, ∃ ρ : Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The state $\\rho_{AB}$ is a positive semidefinite operator of trace one. Its marginals are $\\rho_A=\\operatorname{Tr}_B\\rho_{AB}$ and $\\rho_B=\\operatorname{Tr}_A\\rho_{AB}$, which may be singular. For a marginal $\\sigma$ and a local operator $Z$, define",
+      "id": "density-operator",
+      "lean_fragment": "  ∃ dA dB : ℕ, ∃ ρ : Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ,\n    ρ.PosSemidef ∧ ρ.trace = 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The state $\\rho_{AB}$ is a positive semidefinite operator of trace one. Its marginals are $\\rho_A=\\operatorname{Tr}_B\\rho_{AB}$ and $\\rho_B=\\operatorname{Tr}_A\\rho_{AB}$, which may be singular. For a marginal $\\sigma$ and a local operator $Z$, define",
+      "id": "partial-traces",
+      "lean_fragment": "    (Matrix.of (fun i j => ∑ k, ρ (i, k) (j, k)) * X).trace = 0 ∧\n    (Matrix.of (fun k l => ∑ i, ρ (i, k) (i, l)) * Y).trace = 0 ∧\n    (Xᴴ * J (fun i j => ∑ k, ρ (i, k) (j, k)) X).trace = 1 ∧\n    (Yᴴ * J (fun k l => ∑ i, ρ (i, k) (i, l)) Y).trace = 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nJ_{\\mathrm{AM},\\sigma}(Z)=\\tfrac12(\\sigma Z+Z\\sigma),\n\\qquad\nJ_{\\mathrm{GM},\\sigma}(Z)=\\sigma^{1/2}Z\\sigma^{1/2},\n$$",
+      "id": "arithmetic-and-geometric-means",
+      "lean_fragment": "noncomputable def GeorgeTomamichelMaximalCorrelationTarget.muAM\n    {a b : Type} [Fintype a] [DecidableEq a] [Fintype b] [DecidableEq b]\n    (ρ : Matrix (a × b) (a × b) ℂ) : ℝ :=\n  sSup (GeorgeTomamichelMaximalCorrelationTarget.correlationValues\n    (fun {c : Type} [Fintype c] [DecidableEq c] (σ Z : Matrix c c ℂ) =>\n      (1 / 2 : ℂ) • (σ * Z + Z * σ)) ρ)\n\nnoncomputable def GeorgeTomamichelMaximalCorrelationTarget.muGM\n    {a b : Type} [Fintype a] [DecidableEq a] [Fintype b] [DecidableEq b]\n    (ρ : Matrix (a × b) (a × b) ℂ) : ℝ :=\n  sSup (GeorgeTomamichelMaximalCorrelationTarget.correlationValues\n    (fun {c : Type} [Fintype c] [DecidableEq c] (σ Z : Matrix c c ℂ) =>\n      CFC.sqrt σ * Z * CFC.sqrt σ) ρ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "where $\\sigma^{1/2}$ is the positive semidefinite square root. For each choice $M\\in\\{\\mathrm{AM},\\mathrm{GM}\\}$, the coefficient $\\mu_M(A:B)_\\rho$ is the supremum of\n\n$$\n\\left|\\operatorname{Tr}\\!\\left[(X\\otimes Y^*)\\rho_{AB}\\right]\\right|\n$$\n\nover all Hermitian $X$ on $A$ and $Y$ on $B$ satisfying",
+      "id": "hermitian-trace-objective",
+      "lean_fragment": "    (ρ : Matrix (a × b) (a × b) ℂ) : Set ℝ :=\n  {r | ∃ X : Matrix a a ℂ, ∃ Y : Matrix b b ℂ,\n    X.IsHermitian ∧ Y.IsHermitian ∧\n    (Matrix.of (fun i j => ∑ k, ρ (i, k) (j, k)) * X).trace = 0 ∧\n    (Matrix.of (fun k l => ∑ i, ρ (i, k) (i, l)) * Y).trace = 0 ∧\n    (Xᴴ * J (fun i j => ∑ k, ρ (i, k) (j, k)) X).trace = 1 ∧\n    (Yᴴ * J (fun k l => ∑ i, ρ (i, k) (i, l)) Y).trace = 1 ∧\n    r = ‖(kroneckerMap (· * ·) X Yᴴ * ρ).trace‖}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{aligned}\n\\operatorname{Tr}(\\rho_A X)&=\\operatorname{Tr}(\\rho_B Y)=0,\\\\\n\\operatorname{Tr}\\!\\left[X^*J_{M,\\rho_A}(X)\\right]\n&=\\operatorname{Tr}\\!\\left[Y^*J_{M,\\rho_B}(Y)\\right]=1 .\n\\end{aligned}\n$$",
+      "id": "centering-and-normalization",
+      "lean_fragment": "    X.IsHermitian ∧ Y.IsHermitian ∧\n    (Matrix.of (fun i j => ∑ k, ρ (i, k) (j, k)) * X).trace = 0 ∧\n    (Matrix.of (fun k l => ∑ i, ρ (i, k) (i, l)) * Y).trace = 0 ∧\n    (Xᴴ * J (fun i j => ∑ k, ρ (i, k) (j, k)) X).trace = 1 ∧\n    (Yᴴ * J (fun k l => ∑ i, ρ (i, k) (i, l)) Y).trace = 1 ∧\n    r = ‖(kroneckerMap (· * ·) X Yᴴ * ρ).trace‖}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean formulation uses the real supremum of feasible values and takes it to be $0$ when the feasible set is empty.",
+      "id": "real-supremum",
+      "lean_fragment": "noncomputable def GeorgeTomamichelMaximalCorrelationTarget.muAM\n    {a b : Type} [Fintype a] [DecidableEq a] [Fintype b] [DecidableEq b]\n    (ρ : Matrix (a × b) (a × b) ℂ) : ℝ :=\n  sSup (GeorgeTomamichelMaximalCorrelationTarget.correlationValues\n    (fun {c : Type} [Fintype c] [DecidableEq c] (σ Z : Matrix c c ℂ) =>\n      (1 / 2 : ℂ) • (σ * Z + Z * σ)) ρ)\n\nnoncomputable def GeorgeTomamichelMaximalCorrelationTarget.muGM\n    {a b : Type} [Fintype a] [DecidableEq a] [Fintype b] [DecidableEq b]\n    (ρ : Matrix (a × b) (a × b) ℂ) : ℝ :=\n  sSup (GeorgeTomamichelMaximalCorrelationTarget.correlationValues\n    (fun {c : Type} [Fintype c] [DecidableEq c] (σ Z : Matrix c c ℂ) =>\n      CFC.sqrt σ * Z * CFC.sqrt σ) ρ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\mu_{\\mathrm{AM}}(A:B)_\\rho < 1\n\\qquad\\text{and}\\qquad\n\\mu_{\\mathrm{GM}}(A:B)_\\rho = 1\\,?",
+      "id": "strict-arithmetic-unit-geometric",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ dA dB : ℕ, ∃ ρ : Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ,\n    ρ.PosSemidef ∧ ρ.trace = 1 ∧\n    GeorgeTomamichelMaximalCorrelationTarget.muAM ρ < 1 ∧\n    GeorgeTomamichelMaximalCorrelationTarget.muGM ρ = 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c21c493d18a8b0fdba08bd03e6eea3a9362eb4af",
+  "reading": {
+    "en": {
+      "contribution": "The target registers the existence question in its original direction and formalizes both variational coefficients on arbitrary finite bipartite density matrices, with singular marginals allowed.",
+      "credit": "Ian George and Marco Tomamichel pose the question in arXiv:2505.15281v3, Section VII, page 66. The TrureTuring team proves the endpoint implication in the fixed result declaration.",
+      "motivation": "The question asks whether unit geometric maximal correlation can coexist with the lack of an exactly extractable nontrivial shared bit from one copy. Theorem 35(3) connects exact extraction to unit arithmetic maximal correlation.",
+      "statement": "Does there exist a bipartite quantum state $\\rho_{AB}$ on finite-dimensional complex Hilbert spaces $A$ and $B$ such that\n\n$$\n\\mu_{\\mathrm{AM}}(A:B)_\\rho < 1\n\\qquad\\text{and}\\qquad\n\\mu_{\\mathrm{GM}}(A:B)_\\rho = 1\\,?\n$$\n\nHere $\\mu_{\\mathrm{AM}}$ and $\\mu_{\\mathrm{GM}}$ are the arithmetic and geometric quantum maximal correlation coefficients defined using Hermitian local observables.",
+      "title": "George–Tomamichel’s question on unit geometric maximal correlation with smaller arithmetic maximal correlation"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 目标保留原文存在式，并以任意有限维双体密度矩阵上的厄米可观测量定义两种变分系数。奇异边缘态纳入量词范围。",
+      "credit": "Ian George 与 Marco Tomamichel 在 arXiv:2505.15281v3 第 66 页第七节第一条提出原题。固定上游 result 声明的端点蕴含由 TrureTuring 团队给出。",
+      "motivation": "原题问几何最大相关系数等于一时，双方是否可能仍无法从单份量子态精确提取非平凡的共享比特。原文定理 35 第三项把精确提取与算术最大相关系数等于一联系起来。",
+      "statement": "是否存在有限维复希尔伯特空间 $A$ 和 $B$ 上的双体量子态 $\\rho_{AB}$，使得\n\n$$\n\\mu_{\\mathrm{AM}}(A:B)_\\rho < 1\n\\qquad\\text{且}\\qquad\n\\mu_{\\mathrm{GM}}(A:B)_\\rho = 1\\,?\n$$\n\n这里的 $\\mu_{\\mathrm{AM}}$ 和 $\\mu_{\\mathrm{GM}}$ 分别是以局部厄米可观测量定义的算术与几何量子最大相关系数。",
+      "title": "George–Tomamichel 关于几何最大相关系数为 1 而算术最大相关系数小于 1 的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-023608-F4AA-GeorgeTomamichelMaximalCorrelation",
+  "review_scope": {
+    "boundary_cases": "Positive semidefiniteness permits singular marginals, and the AM sum and GM square-root sandwich remain defined at zero eigenvalues. Dimension zero is excluded by trace one. The empty feasible set has real supremum zero in the frozen convention.",
+    "correspondence": {
+      "conclusion": "The proposition asks for one state whose arithmetic coefficient is strictly below one and whose geometric coefficient equals one.",
+      "correspondence": "The partial traces are the two indexed sums, the Hilbert–Schmidt norms are the two trace constraints, and the tensor-product objective is the modulus of a matrix trace. The frozen target keeps the original existential direction.",
+      "definitions": "Definition 5 and Eqs. (10), (14), and (15) give the AM and GM operator and norm formulas. Definition 24 gives the Hermitian objective and Proposition 17 gives the equivalent centering constraints.",
+      "hypotheses": "Arbitrary finite local dimensions and a positive semidefinite trace-one joint matrix represent the source state. Both local matrices are its partial traces, with singular marginals allowed.",
+      "reviewer": "site-review-N0H9Ti4ziwsuUedvhvwr4zL96X9WHMG17KW4paoDkNc",
+      "scope": "The frozen proposition covers the first bullet of Section VII. The second bullet addresses tensor powers and Section IV-C discusses general arithmetic tensorization and operational asymptotic common data.",
+      "source_statement": "Section VII on page 66 asks in its first bullet for existence of a state with strict arithmetic inequality and exact geometric equality. Definition 24 on page 19 specifies the two Hermitian coefficients."
+    },
+    "dependencies": "The interpretation uses Definition 24, Eqs. (10), (14), and (15), and Proposition 17. Target imports Mathlib for matrix operations, order, functional calculus, and real supremum. The proof wrapper separately imports the fixed TrureTuring endpoint theorem.",
+    "domains": "Local systems are finite-dimensional complex Hilbert spaces, represented by Fin-indexed complex matrices. The coefficients use Hermitian local matrices and a real feasible-value set.",
+    "nonvacuity": "The equal mixture of the 00 and 11 basis states is a valid bipartite state. The diagonal sign matrices are centered and give a feasible value of one for both means, so unit geometric correlation can occur.",
+    "preparer": "site-publication-c21c493d18a8b0fdba08bd03e6eea3a9362eb4af",
+    "reviewer": "site-review-N0H9Ti4ziwsuUedvhvwr4zL96X9WHMG17KW4paoDkNc",
+    "source_sha256": "db71d0d69ec1993b389dcf56c762db8dffcfdf4b7fd20fa40eff5de47869d53a",
+    "target_digest": "acddffdd7c26650361eda5049999e081903415935601ddb20d20b884c104a64c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ian George",
+      "Marco Tomamichel"
+    ],
+    "locator": "arXiv:2505.15281v3, §VII, p. 66, first bullet. The coefficients are defined in §IV-A, Definition 24, Eq. (54), p. 19.",
+    "path": "README.md",
+    "prior_credit": "Ian George and Marco Tomamichel pose the existence question in §VII. Their Theorem 35(3) characterizes exact correlation extraction by the arithmetic coefficient. The TrureTuring team proves that a geometric coefficient of one forces an arithmetic coefficient of one for all finite bipartite states in D5.S3.Quantum.GeorgeTomamichelMaximalCorrelation.result at revision 60e05b8f00446405fcf3d4251896a4c004852ef7. This implication rules out the state asked for in the paper.",
+    "revision": "c21c493d18a8b0fdba08bd03e6eea3a9362eb4af",
+    "sha256": "db71d0d69ec1993b389dcf56c762db8dffcfdf4b7fd20fa40eff5de47869d53a"
+  },
+  "source_digest": "db71d0d69ec1993b389dcf56c762db8dffcfdf4b7fd20fa40eff5de47869d53a",
+  "sources": {
+    "README.md": {
+      "sha256": "db71d0d69ec1993b389dcf56c762db8dffcfdf4b7fd20fa40eff5de47869d53a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/- The coefficient definitions follow the TrureTuring formalization\n   D5/S3/Quantum/GeorgeTomamichelMaximalCorrelation.lean, lines 412–418,\n   at revision 60e05b8f00446405fcf3d4251896a4c004852ef7.\n   The question is from George and Tomamichel, arXiv:2505.15281v3, VII, p. 66. -/\n\nopen Matrix\nopen scoped BigOperators MatrixOrder ComplexOrder\n\ndef GeorgeTomamichelMaximalCorrelationTarget.correlationValues\n    {a b : Type} [Fintype a] [DecidableEq a] [Fintype b] [DecidableEq b]\n    (J : ∀ {c : Type} [Fintype c] [DecidableEq c],\n      Matrix c c ℂ → Matrix c c ℂ → Matrix c c ℂ)\n    (ρ : Matrix (a × b) (a × b) ℂ) : Set ℝ :=\n  {r | ∃ X : Matrix a a ℂ, ∃ Y : Matrix b b ℂ,\n    X.IsHermitian ∧ Y.IsHermitian ∧\n    (Matrix.of (fun i j => ∑ k, ρ (i, k) (j, k)) * X).trace = 0 ∧\n    (Matrix.of (fun k l => ∑ i, ρ (i, k) (i, l)) * Y).trace = 0 ∧\n    (Xᴴ * J (fun i j => ∑ k, ρ (i, k) (j, k)) X).trace = 1 ∧\n    (Yᴴ * J (fun k l => ∑ i, ρ (i, k) (i, l)) Y).trace = 1 ∧\n    r = ‖(kroneckerMap (· * ·) X Yᴴ * ρ).trace‖}\n\nnoncomputable def GeorgeTomamichelMaximalCorrelationTarget.muAM\n    {a b : Type} [Fintype a] [DecidableEq a] [Fintype b] [DecidableEq b]\n    (ρ : Matrix (a × b) (a × b) ℂ) : ℝ :=\n  sSup (GeorgeTomamichelMaximalCorrelationTarget.correlationValues\n    (fun {c : Type} [Fintype c] [DecidableEq c] (σ Z : Matrix c c ℂ) =>\n      (1 / 2 : ℂ) • (σ * Z + Z * σ)) ρ)\n\nnoncomputable def GeorgeTomamichelMaximalCorrelationTarget.muGM\n    {a b : Type} [Fintype a] [DecidableEq a] [Fintype b] [DecidableEq b]\n    (ρ : Matrix (a × b) (a × b) ℂ) : ℝ :=\n  sSup (GeorgeTomamichelMaximalCorrelationTarget.correlationValues\n    (fun {c : Type} [Fintype c] [DecidableEq c] (σ Z : Matrix c c ℂ) =>\n      CFC.sqrt σ * Z * CFC.sqrt σ) ρ)\n\n/-- The first question in VII, p. 66, in its original existential direction. -/\ndef wishpool_target_prop : Prop :=\n  ∃ dA dB : ℕ, ∃ ρ : Matrix (Fin dA × Fin dB) (Fin dA × Fin dB) ℂ,\n    ρ.PosSemidef ∧ ρ.trace = 1 ∧\n    GeorgeTomamichelMaximalCorrelationTarget.muAM ρ < 1 ∧\n    GeorgeTomamichelMaximalCorrelationTarget.muGM ρ = 1\n",
+    "state": "preparing",
+    "target_digest": "acddffdd7c26650361eda5049999e081903415935601ddb20d20b884c104a64c"
+  },
+  "target_id": "proposition"
+}
