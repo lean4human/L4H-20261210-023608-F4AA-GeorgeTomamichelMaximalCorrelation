@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-023608-F4AA-GeorgeTomamichelMaximalCorrelation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a bipartite quantum state $\\rho_{AB}$ on finite-dimensional complex Hilbert spaces $A$ and $B$ such that\n\n$$\n\\mu_{\\mathrm{AM}}(A:B)_\\rho < 1\n\\qquad\\text{and}\\qquad\n\\mu_{\\mathrm{GM}}(A:B)_\\rho = 1\\,?\n$$\n\nHere $\\mu_{\\mathrm{AM}}$ and $\\mu_{\\mathrm{GM}}$ are the arithmetic and geometric quantum maximal correlation coefficients defined using Hermitian local observables.",
+          "title": "George–Tomamichel’s question on unit geometric maximal correlation with smaller arithmetic maximal correlation",
+          "value": "The question asks whether perfect geometric maximal correlation can coexist with the inability to extract a nontrivial shared bit from a single copy by local operations."
+        },
+        "zh": {
+          "statement": "是否存在有限维复希尔伯特空间 $A$ 和 $B$ 上的双体量子态 $\\rho_{AB}$，使得\n\n$$\n\\mu_{\\mathrm{AM}}(A:B)_\\rho < 1\n\\qquad\\text{且}\\qquad\n\\mu_{\\mathrm{GM}}(A:B)_\\rho = 1\\,?\n$$\n\n这里的 $\\mu_{\\mathrm{AM}}$ 和 $\\mu_{\\mathrm{GM}}$ 分别是以局部厄米可观测量定义的算术与几何量子最大相关系数。",
+          "title": "George–Tomamichel 关于几何最大相关系数为 1 而算术最大相关系数小于 1 的问题",
+          "value": "此问题检验几何最大相关系数达到 1 时，双方是否仍可能无法通过局部操作从单份量子态提取一个非平凡的共享比特。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ian George",
+          "Marco Tomamichel"
+        ],
+        "locator": "arXiv:2505.15281v3, §VII, p. 66, first bullet. The coefficients are defined in §IV-A, Definition 24, Eq. (54), p. 19.",
+        "path": "README.md",
+        "prior_credit": "Ian George and Marco Tomamichel pose the existence question in §VII. Their Theorem 35(3) characterizes exact correlation extraction by the arithmetic coefficient. The TrureTuring team proves that a geometric coefficient of one forces an arithmetic coefficient of one for all finite bipartite states in D5.S3.Quantum.GeorgeTomamichelMaximalCorrelation.result at revision 60e05b8f00446405fcf3d4251896a4c004852ef7. This implication rules out the state asked for in the paper.",
+        "revision": "c21c493d18a8b0fdba08bd03e6eea3a9362eb4af",
+        "sha256": "db71d0d69ec1993b389dcf56c762db8dffcfdf4b7fd20fa40eff5de47869d53a"
+      },
+      "state": "preparing",
+      "target_digest": "acddffdd7c26650361eda5049999e081903415935601ddb20d20b884c104a64c"
+    }
+  }
 }
